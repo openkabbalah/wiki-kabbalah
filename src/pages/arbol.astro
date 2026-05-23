@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import ArbolVida from '../components/ArbolVida.astro'
+---
+
+<BaseLayout 
+  title="Árbol de la Vida" 
+  description="El Árbol de la Vida (Etz HaChayim) es el mapa central de la Kabbalah. Explorá las 10 sefirot y sus significados."
+>
+  <Header />
+  
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <article>
+      <header class="mb-8 text-center">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4">
+          El Árbol de la Vida
+          <span class="block text-4xl sm:text-5xl mt-2 text-kabbalah-violet hebrew">עץ החיים</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          El Árbol de la Vida (Etz HaChayim) es el mapa central de la Kabbalah. 
+          Representa las 10 emanaciones divinas a través de las cuales la Luz infinita se manifiesta en el mundo.
+        </p>
+      </header>
+      
+      <!-- Interactive Tree -->
+      <ArbolVida />
+      
+      <!-- Description -->
+      <section class="mt-12 prose prose-invert max-w-none">
+        <h2 class="text-2xl font-bold mb-4">Las 10 Sefirot</h2>
+        <p class="text-gray-300">
+          Las sefirot son los 10 atributos a través de los cuales la divinidad se revela y continua 
+          creando tanto el reino físico como la cadena de reinos metafísicos superiores.
+        </p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <h3 class="font-semibold text-white mb-2">Triada Superior</h3>
+            <ul class="text-gray-400 text-sm space-y-1">
+              <li><span class="text-white">Keter</span> — La Corona</li>
+              <li><span class="text-white">Chokhmah</span> — La Sabiduría</li>
+              <li><span class="text-white">Binah</span> — La Comprensión</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <h3 class="font-semibold text-white mb-2">Triada Media</h3>
+            <ul class="text-gray-400 text-sm space-y-1">
+              <li><span class="text-white">Chesed</span> — La Misericordia</li>
+              <li><span class="text-white">Gevurah</span> — La Fuerza</li>
+              <li><span class="text-white">Tiferet</span> — La Belleza</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <h3 class="font-semibold text-white mb-2">Triada Inferior</h3>
+            <ul class="text-gray-400 text-sm space-y-1">
+              <li><span class="text-white">Netzach</span> — La Victoria</li>
+              <li><span class="text-white">Hod</span> — El Esplendor</li>
+              <li><span class="text-white">Yesod</span> — El Fundamento</li>
+            </ul>
+          </div>
+          
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+            <h3 class="font-semibold text-white mb-2">Sefirá Final</h3>
+            <ul class="text-gray-400 text-sm space-y-1">
+              <li><span class="text-white">Malkuth</span> — El Reino</li>
+            </ul>
+          </div>
+        </div>
+        
+        <h2 class="text-2xl font-bold mt-8 mb-4">Los 22 Senderos</h2>
+        <p class="text-gray-300">
+          Las 22 letras del alfabeto hebreo conectan las sefirot, formando 32 senderos de sabiduría 
+          (10 sefirot + 22 letras). Cada sendero representa un estado de conciencia específico 
+          y un camino de transformación espiritual.
+        </p>
+      </section>
+    </article>
+  </main>
+  
+  <Footer />
+</BaseLayout>

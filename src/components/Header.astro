@@ -1,0 +1,36 @@
+---
+const navLinks = [
+  { href: '/', label: 'Inicio' },
+  { href: '/arbol', label: 'Árbol de Vida' },
+  { href: '/letras', label: 'Letras Hebreas' },
+]
+---
+
+<header class="border-b border-white/10 bg-kabbalah-dark/80 backdrop-blur-sm sticky top-0 z-50">
+  <nav class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 group">
+      <span class="text-2xl">✡</span>
+      <span class="font-bold text-lg group-hover:text-kabbalah-gold transition-colors">
+        Open Kabbalah
+      </span>
+    </a>
+    
+    <div class="hidden sm:flex items-center gap-6">
+      {navLinks.map(link => (
+        <a 
+          href={link.href} 
+          class="text-gray-400 hover:text-white transition-colors text-sm"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+    
+    <a 
+      href="https://ia72.openkabbalah.org" 
+      class="bg-kabbalah-gold text-kabbalah-dark font-semibold px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-opacity"
+    >
+      IA72 App
+    </a>
+  </nav>
+</header>

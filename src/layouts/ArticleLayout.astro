@@ -1,0 +1,47 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import CTABanner from '../components/CTABanner.astro'
+
+interface Props {
+  title: string
+  description: string
+  hebreo?: string
+  numero?: number
+  image?: string
+}
+
+const { title, description, hebreo, numero, image } = Astro.props
+---
+
+<BaseLayout title={title} description={description} image={image}>
+  <Header />
+  
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <article class="prose prose-invert max-w-none">
+      <!-- Header del artículo -->
+      <header class="mb-8">
+        {numero && (
+          <span class="text-kabbalah-gold text-sm font-semibold tracking-wide uppercase">
+            Nombre #{numero} de 72
+          </span>
+        )}
+        <h1 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">
+          {title}
+          {hebreo && <span class="block text-4xl sm:text-5xl mt-2 text-kabbalah-violet hebrew">{hebreo}</span>}
+        </h1>
+      </header>
+      
+      <!-- Contenido -->
+      <div class="text-gray-300 leading-relaxed space-y-6">
+        <slot />
+      </div>
+      
+      <!-- CTA Banner -->
+      <CTABanner />
+    </article>
+  </main>
+  
+  <Footer />
+</BaseLayout>

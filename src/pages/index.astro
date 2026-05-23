@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import SearchBar from '../components/SearchBar.astro'
+import ArbolVida from '../components/ArbolVida.astro'
+import CTABanner from '../components/CTABanner.astro'
+import { getCollection } from 'astro:content'
+
+const nombres = await getCollection('nombres')
+const sortedNombres = nombres.sort((a, b) => a.data.numero - b.data.numero)
+---
+
+<BaseLayout 
+  title="Open Kabbalah — Enciclopedia Kabbalística" 
+  description="La enciclopedia más completa de Kabbalah en español. Los 72 Nombres de Dios, el Árbol de la Vida, las letras hebreas y más."
+>
+  <Header />
+  
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="py-16 sm:py-24 px-4 text-center">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+        <span class="gradient-text">Open Kabbalah</span>
+      </h1>
+      <p class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto">
+        La enciclopedia más completa de Kabbalah en español
+      </p>
+      <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+        Explorá los 72 Nombres de Dios, el Árbol de la Vida, las letras hebreas y la sabiduría ancestral de la Kabbalah.
+      </p>
+      
+      <!-- Search Bar -->
+      <SearchBar />
+    </section>
+    
+    <!-- 72 Nombres Grid -->
+    <section class="py-12 px-4 bg-white/5">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-center">Los 72 Nombres de Dios</h2>
+        <p class="text-gray-400 text-center mb-8">Cada nombre rige 5 días del año</p>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          {sortedNombres.map(n => (
+            <a 
+              href={`/nombre/${n.id.replace('.md', '')}`}
+              class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 hover:border-kabbalah-violet transition-all group"
+            >
+              <div class="text-kabbalah-gold font-mono text-sm mb-1">#{String(n.data.numero).padStart(2, '0')}</div>
+              <div class="font-semibold text-white group-hover:text-kabbalah-gold transition-colors">{n.data.nombre}</div>
+              <div class="text-2xl hebrew text-kabbalah-violet mt-1">{n.data.hebreo}</div>
+              <div class="text-xs text-gray-500 mt-2">{n.data.fechaInicio} - {n.data.fechaFin}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+    
+    <!-- Árbol de Vida -->
+    <section class="py-16 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-center">El Árbol de la Vida</h2>
+        <p class="text-gray-400 text-center mb-8">Hacé click en cada sefirá para explorar su significado</p>
+        
+        <ArbolVida />
+      </div>
+    </section>
+    
+    <!-- Letras Hebreas Preview -->
+    <section class="py-12 px-4 bg-white/5">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Las 22 Letras Hebreas</h2>
+        <p class="text-gray-400 mb-8">Cada letra es un canal de energía divina</p>
+        
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+          {['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ', 'ק', 'ר', 'ש', 'ת'].map(letra => (
+            <span class="text-3xl hebrew text-kabbalah-violet bg-white/5 border border-white/10 rounded-lg w-12 h-12 flex items-center justify-center">
+              {letra}
+            </span>
+          ))}
+        </div>
+        
+        <a 
+          href="/letras" 
+          class="inline-block border border-kabbalah-gold text-kabbalah-gold font-semibold px-6 py-3 rounded-xl hover:bg-kabbalah-gold hover:text-kabbalah-dark transition-all"
+        >
+          Explorar las letras →
+        </a>
+      </div>
+    </section>
+    
+    <!-- CTA Final -->
+    <section class="py-16 px-4">
+      <div class="max-w-2xl mx-auto text-center">
+        <CTABanner />
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+
+const letras = [
+  { letra: 'א', nombre: 'Aleph', significado: 'Buey - Unidad divina, el origen de todo', valor: 1 },
+  { letra: 'ב', nombre: 'Bet', significado: 'Casa - Dualidad, la morada de lo divino', valor: 2 },
+  { letra: 'ג', nombre: 'Gimel', significado: 'Camello - Movimiento, el dar y recibir', valor: 3 },
+  { letra: 'ד', nombre: 'Dalet', significado: 'Puerta - El acceso a dimensiones superiores', valor: 4 },
+  { letra: 'ה', nombre: 'Hei', significado: 'Ventana - El aliento divino, la manifestación', valor: 5 },
+  { letra: 'ו', nombre: 'Vav', significado: 'Clavo - Conexión, el vínculo entre cielo y tierra', valor: 6 },
+  { letra: 'ז', nombre: 'Zayin', significado: 'Espada - Lucha espiritual, la luz que divide', valor: 7 },
+  { letra: 'ח', nombre: 'Chet', significado: 'Valla - Protección, el límite sagrado', valor: 8 },
+  { letra: 'ט', nombre: 'Tet', significado: 'Serpiente - El bien oculto, la vida eterna', valor: 9 },
+  { letra: 'י', nombre: 'Yod', significado: 'Mano - El punto de la creación, la chispa divina', valor: 10 },
+  { letra: 'כ', nombre: 'Kaf', significado: 'Palma - El poder de contener y otorgar', valor: 20 },
+  { letra: 'ל', nombre: 'Lamed', significado: 'Aguijón - Aprender, enseñar, el corazón del estudio', valor: 30 },
+  { letra: 'מ', nombre: 'Mem', significado: 'Agua - Las aguas de la sabiduría, la madre', valor: 40 },
+  { letra: 'נ', nombre: 'Nun', significado: 'Pez - La fertilidad, el continuo movimiento', valor: 50 },
+  { letra: 'ס', nombre: 'Samej', significado: 'Apoyo - El sostén divino, el ciclo eterno', valor: 60 },
+  { letra: 'ע', nombre: 'Ayin', significado: 'Ojo - Visión espiritual, la fuente oculta', valor: 70 },
+  { letra: 'פ', nombre: 'Pei', significado: 'Boca - El habla creadora, la revelación', valor: 80 },
+  { letra: 'צ', nombre: 'Tzadik', significado: 'Justo - El sendero recto, la semilla de vida', valor: 90 },
+  { letra: 'ק', nombre: 'Kuf', significado: 'Mono - La santidad en lo mundano', valor: 100 },
+  { letra: 'ר', nombre: 'Resh', significado: 'Cabeza - El inicio, el pensamiento elevado', valor: 200 },
+  { letra: 'ש', nombre: 'Shin', significado: 'Diente - El fuego divino, la transformación', valor: 300 },
+  { letra: 'ת', nombre: 'Tav', significado: 'Cruz/Marca - El sello, el final y la perfección', valor: 400 },
+]
+---
+
+<BaseLayout 
+  title="Las 22 Letras Hebreas" 
+  description="Explorá las 22 letras del alfabeto hebreo, cada una un canal de energía divina con significado profundo y valor numérico."
+>
+  <Header />
+  
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-8 sm:py-12">
+    <article>
+      <header class="mb-8 text-center">
+        <h1 class="text-3xl sm:text-4xl font-bold mb-4">
+          Las 22 Letras Hebreas
+          <span class="block text-4xl sm:text-5xl mt-2 text-kabbalah-violet hebrew">אותיות עבריות</span>
+        </h1>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          Según la Kabbalah, las letras hebreas son los ladrillos con los que fue creado el universo. 
+          Cada letra es un canal de energía divina con un significado profundo y un valor numérico (gemastría).
+        </p>
+      </header>
+      
+      <!-- Letras Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {letras.map(l => (
+          <div class="bg-white/5 border border-white/10 rounded-xl p-6 hover:border-kabbalah-violet transition-all">
+            <div class="flex items-start gap-4">
+              <span class="text-5xl hebrew text-kabbalah-gold">{l.letra}</span>
+              <div class="flex-1">
+                <h3 class="font-bold text-white text-lg">{l.nombre}</h3>
+                <p class="text-gray-400 text-sm mt-1">{l.significado}</p>
+                <div class="mt-2 inline-block bg-kabbalah-violet/20 text-kabbalah-violet text-xs font-mono px-2 py-1 rounded">
+                  Valor: {l.valor}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <!-- Info -->
+      <section class="mt-12 prose prose-invert max-w-none">
+        <h2 class="text-2xl font-bold mb-4">El Poder de las Letras</h2>
+        <p class="text-gray-300">
+          En la tradición kabbalística, las letras no son simplemente símbolos gráficos. 
+          Cada letra es una fuerza viva, un canal a través del cual la energía divina fluye hacia la manifestación.
+        </p>
+        
+        <h3 class="text-xl font-bold mt-6 mb-3">Tres Madres</h3>
+        <p class="text-gray-300">
+          Las letras <strong class="text-white">Aleph (א), Mem (מ), Shin (ש)</strong> son llamadas las "Tres Madres" 
+          y representan los tres elementos primordiales: Aire, Agua y Fuego.
+        </p>
+        
+        <h3 class="text-xl font-bold mt-6 mb-3">Siete Dobles</h3>
+        <p class="text-gray-300">
+          Las letras <strong class="text-white">Bet, Gimel, Dalet, Kaf, Pei, Resh, Tav</strong> tienen dos sonidos 
+          y representan los siete días de la creación y los siete planetas clásicos.
+        </p>
+        
+        <h3 class="text-xl font-bold mt-6 mb-3">Doce Simples</h3>
+        <p class="text-gray-300">
+          Las doce letras restantes corresponden a los doce signos del zodíaco y a los doce meses del calendario hebreo.
+        </p>
+      </section>
+    </article>
+  </main>
+  
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,123 @@
+---
+const sefirot = [
+  { id: 'keter', nombre: 'Keter', hebreo: 'כתר', x: 300, y: 40, color: '#ffffff', desc: 'La Corona — primer emanación, la voluntad divina pura' },
+  { id: 'chokhmah', nombre: 'Chokhmah', hebreo: 'חכמה', x: 480, y: 120, color: '#d4af37', desc: 'La Sabiduría — el flash de la intuición divina' },
+  { id: 'binah', nombre: 'Binah', hebreo: 'בינה', x: 120, y: 120, color: '#752bdf', desc: 'La Comprensión — el útero divino, madre de la forma' },
+  { id: 'chesed', nombre: 'Chesed', hebreo: 'חסד', x: 480, y: 260, color: '#3b82f6', desc: 'La Misericordia — amor incondicional y expansión' },
+  { id: 'gevurah', nombre: 'Gevurah', hebreo: 'גבורה', x: 120, y: 260, color: '#ef4444', desc: 'La Fuerza — poder, juicio y limitación necesaria' },
+  { id: 'tiferet', nombre: 'Tiferet', hebreo: 'תפארת', x: 300, y: 320, color: '#f59e0b', desc: 'La Belleza — el corazón del árbol, el sol espiritual' },
+  { id: 'netzach', nombre: 'Netzach', hebreo: 'נצח', x: 480, y: 420, color: '#10b981', desc: 'La Victoria — emoción, deseo, arte y naturaleza' },
+  { id: 'hod', nombre: 'Hod', hebreo: 'הוד', x: 120, y: 420, color: '#f97316', desc: 'El Esplendor — intelecto aplicado, magia y comunicación' },
+  { id: 'yesod', nombre: 'Yesod', hebreo: 'יסוד', x: 300, y: 500, color: '#8b5cf6', desc: 'El Fundamento — el canal entre lo divino y lo material' },
+  { id: 'malkuth', nombre: 'Malkuth', hebreo: 'מלכות', x: 300, y: 620, color: '#6b7280', desc: 'El Reino — el mundo físico, la tierra, la realidad manifiesta' },
+]
+
+const senderos = [
+  ['keter', 'chokhmah'], ['keter', 'binah'], ['keter', 'tiferet'],
+  ['chokhmah', 'binah'], ['chokhmah', 'chesed'], ['chokhmah', 'tiferet'],
+  ['binah', 'gevurah'], ['binah', 'tiferet'],
+  ['chesed', 'gevurah'], ['chesed', 'tiferet'], ['chesed', 'netzach'],
+  ['gevurah', 'tiferet'], ['gevurah', 'hod'],
+  ['tiferet', 'netzach'], ['tiferet', 'hod'], ['tiferet', 'yesod'],
+  ['netzach', 'hod'], ['netzach', 'yesod'], ['netzach', 'malkuth'],
+  ['hod', 'yesod'], ['hod', 'malkuth'],
+  ['yesod', 'malkuth']
+]
+
+const sefirotMap = Object.fromEntries(sefirot.map(s => [s.id, s]))
+---
+
+<div class="relative w-full">
+  <svg viewBox="0 0 600 680" class="w-full max-w-lg mx-auto">
+    <!-- Senderos -->
+    {senderos.map(([a, b]) => (
+      <line
+        x1={sefirotMap[a].x}
+        y1={sefirotMap[a].y}
+        x2={sefirotMap[b].x}
+        y2={sefirotMap[b].y}
+        stroke="#ffffff20"
+        stroke-width="2"
+      />
+    ))}
+    
+    <!-- Sefirot -->
+    {sefirot.map(s => (
+      <g
+        class="cursor-pointer group"
+        data-sefira={s.id}
+      >
+        <circle
+          cx={s.x}
+          cy={s.y}
+          r="36"
+          fill={s.color + '20'}
+          stroke={s.color}
+          stroke-width="2"
+          class="transition-all duration-200 group-hover:stroke-[3]"
+        />
+        <text
+          x={s.x}
+          y={s.y - 6}
+          text-anchor="middle"
+          fill={s.color}
+          font-size="11"
+          font-weight="bold"
+        >
+          {s.nombre}
+        </text>
+        <text
+          x={s.x}
+          y={s.y + 12}
+          text-anchor="middle"
+          fill={s.color}
+          font-size="14"
+          class="hebrew"
+        >
+          {s.hebreo}
+        </text>
+      </g>
+    ))}
+  </svg>
+
+  <!-- Panel de información -->
+  <div id="sefirot-panel" class="mt-6 bg-white/5 border border-white/10 rounded-2xl p-6 hidden">
+    <div class="flex items-center gap-4 mb-3">
+      <div id="panel-hebreo" class="text-4xl hebrew"></div>
+      <div>
+        <h3 id="panel-nombre" class="text-xl font-bold text-white"></h3>
+        <p id="panel-posicion" class="text-sm text-gray-400"></p>
+      </div>
+    </div>
+    <p id="panel-desc" class="text-gray-300 text-sm leading-relaxed"></p>
+  </div>
+</div>
+
+<script>
+  const sefirotData = {
+    keter: { nombre: 'Keter', hebreo: 'כתר', posicion: '1', desc: 'La Corona — primer emanación, la voluntad divina pura. Representa la conexión directa con lo infinito, el punto de partida de toda manifestación.' },
+    chokhmah: { nombre: 'Chokhmah', hebreo: 'חכמה', posicion: '2', desc: 'La Sabiduría — el flash de la intuición divina. Es la chispa creativa, el impulso primordial que inicia todo proceso de manifestación.' },
+    binah: { nombre: 'Binah', hebreo: 'בינה', posicion: '3', desc: 'La Comprensión — el útero divino, madre de la forma. Es el principio femenino que da estructura y forma a la sabiduría de Chokhmah.' },
+    chesed: { nombre: 'Chesed', hebreo: 'חסד', posicion: '4', desc: 'La Misericordia — amor incondicional y expansión. Representa la generosidad divina, el dar sin límites ni restricciones.' },
+    gevurah: { nombre: 'Gevurah', hebreo: 'גבורה', posicion: '5', desc: 'La Fuerza — poder, juicio y limitación necesaria. Es el principio de restricción que equilibra la expansión de Chesed.' },
+    tiferet: { nombre: 'Tiferet', hebreo: 'תפארת', posicion: '6', desc: 'La Belleza — el corazón del árbol, el sol espiritual. Es el punto de equilibrio perfecto entre misericordia y juicio, amor y poder.' },
+    netzach: { nombre: 'Netzach', hebreo: 'נצח', posicion: '7', desc: 'La Victoria — emoción, deseo, arte y naturaleza. Representa la fuerza emocional, la persistencia y la creatividad artística.' },
+    hod: { nombre: 'Hod', hebreo: 'הוד', posicion: '8', desc: 'El Esplendor — intelecto aplicado, magia y comunicación. Es el poder del intelecto, la comunicación y el análisis.' },
+    yesod: { nombre: 'Yesod', hebreo: 'יסוד', posicion: '9', desc: 'El Fundamento — el canal entre lo divino y lo material. Es el filtro a través del cual las energías superiores pasan al mundo físico.' },
+    malkuth: { nombre: 'Malkuth', hebreo: 'מלכות', posicion: '10', desc: 'El Reino — el mundo físico, la tierra, la realidad manifiesta. Es la sefirá final donde todas las energías se manifiestan en el mundo material.' }
+  }
+
+  document.querySelectorAll('[data-sefira]').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.getAttribute('data-sefira')
+      const data = sefirotData[id]
+      if (data) {
+        document.getElementById('panel-hebreo').textContent = data.hebreo
+        document.getElementById('panel-nombre').textContent = data.nombre
+        document.getElementById('panel-posicion').textContent = `Sefirot ${data.posicion} del Árbol de la Vida`
+        document.getElementById('panel-desc').textContent = data.desc
+        document.getElementById('sefirot-panel').classList.remove('hidden')
+      }
+    })
+  })
+</script>

@@ -1,0 +1,65 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+  image?: string
+  type?: string
+}
+
+const { title, description, image = '/og-default.png', type = 'website' } = Astro.props
+const siteURL = 'https://wiki.openkabbalah.org'
+const fullTitle = `${title} | Open Kabbalah`
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={siteURL + Astro.url.pathname} />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={siteURL + image} />
+  <meta property="og:url" content={siteURL + Astro.url.pathname} />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content="Open Kabbalah" />
+  <meta property="og:locale" content="es_AR" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={siteURL + image} />
+  
+  <!-- Schema.org WebSite -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Open Kabbalah — Enciclopedia Kabbalística",
+    "url": siteURL,
+    "description": "La enciclopedia más completa de Kabbalah en español. Los 72 Nombres de Dios, el Árbol de la Vida, las letras hebreas y más.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": siteURL + "/buscar?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Open Kabbalah",
+      "url": "https://ia72.openkabbalah.org"
+    }
+  })} />
+  
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body class="bg-kabbalah-dark text-white min-h-screen flex flex-col">
+  <slot />
+</body>
+</html>

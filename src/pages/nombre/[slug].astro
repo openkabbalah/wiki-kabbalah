@@ -1,0 +1,56 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content'
+import ArticleLayout from '../../layouts/ArticleLayout.astro'
+
+export async function getStaticPaths() {
+  const nombres = await getCollection('nombres')
+  return nombres.map(n => ({
+    params: { slug: n.id.replace('.md', '') },
+    props: { nombre: n }
+  }))
+}
+
+interface Props {
+  nombre: CollectionEntry<'nombres'>
+}
+
+const { nombre } = Astro.props
+const { Content } = await nombre.render()
+
+// Get prev/next for navigation
+const allNombres = await getCollection('nombres')
+const sortedNombres = allNombres.sort((a, b) => a.data.numero - b.data.numero)
+const currentIndex = sortedNombres.findIndex(n => n.data.numero === nombre.data.numero)
+const prevNombre = currentIndex > 0 ? sortedNombres[currentIndex - 1] : null
+const nextNombre = currentIndex < sortedNombres.length - 1 ? sortedNombres[currentIndex + 1] : null
+---
+
+<ArticleLayout 
+  title={nombre.data.nombre}
+  description={nombre.data.description}
+  hebreo={nombre.data.hebreo}
+  numero={nombre.data.numero}
+>
+  <Content />
+  
+  <!-- Navegación anterior/siguiente -->
+  <nav class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4 sm:justify-between">
+    {prevNombre ? (
+      <a 
+        href={`/nombre/${prevNombre.id.replace('.md', '')}`}
+        class="text-gray-400 hover:text-white transition-colors text-sm"
+      >
+        ← #{String(prevNombre.data.numero).padStart(2, '0')} {prevNombre.data.nombre}
+      </a>
+    ) : <div></div>}
+    
+    {nextNombre ? (
+      <a 
+        href={`/nombre/${nextNombre.id.replace('.md', '')}`}
+        class="text-gray-400 hover:text-white transition-colors text-sm text-right"
+      >
+        #{String(nextNombre.data.numero).padStart(2, '0')} {nextNombre.data.nombre} →
+      </a>
+    ) : <div></div>}
+  </nav>
+</ArticleLayout>

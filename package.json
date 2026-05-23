@@ -1,0 +1,19 @@
+{
+  "name": "wiki-kabbalah",
+  "version": "1.0.0",
+  "description": "Open Kabbalah - Enciclopedia Kabbalística",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "generate": "node scripts/generate-content.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^3.1.9",
+    "@astrojs/sitemap": "^3.3.0",
+    "@astrojs/tailwind": "^5.1.5",
+    "astro": "^4.16.19",
+    "tailwindcss": "^3.4.19"
+  }
+}
